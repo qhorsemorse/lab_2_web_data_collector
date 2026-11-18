@@ -1,0 +1,15 @@
+# Runtime artifacts (created automatically by the app)
+/data/*
+/output/*
+/logs/*
+!/data/.keep
+!/output/.keep
+!/logs/.keep
+
+# Gems
+.bundle/
+vendor/bundle/
+
+# OS / editor
+.DS_Store
+*.swp

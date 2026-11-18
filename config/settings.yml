@@ -1,0 +1,49 @@
+# ------------------------------------------------------------------
+# Application configuration (YAML).
+# All main parameters live here so the app can be reconfigured
+# without editing Ruby code.
+#
+# Paths for database / output / logs are relative to the project root.
+# ------------------------------------------------------------------
+
+application:
+  name: web_data_collector
+  log_level: info          # debug | info | warn | error | fatal
+  log_directory: logs
+
+# Where the data comes from.
+source:
+  url: "https://books.toscrape.com/"   # product (book) catalog listing page
+  timeout: 15                          # HTTP timeout, seconds
+  user_agent: "WebDataCollector/1.0 (+lab project)"
+  max_items: 20                        # politeness limit: max records per run
+
+# Parser rules: the CSS selector of one record and the fields
+# extracted inside it. Selectors are documented in README.md.
+parser:
+  item_selector: "article.product_pod"
+  fields:
+    name:
+      selector: "h3 a"
+      attribute: "title"          # take the title attribute, not the text
+    price:
+      selector: "p.price_color"
+      type: float                 # "£51.77" -> 51.77
+    availability:
+      selector: "p.instock.availability"
+    url:
+      selector: "a"
+      attribute: "href"           # resolved to an absolute URL
+
+# SQLite storage (mandatory).
+database:
+  adapter: sqlite
+  path: "data/items.sqlite3"
+  table: items
+  unique_field: "url"             # duplicate prevention key
+
+# Export results.
+output:
+  directory: "output"
+  format: json                    # json | csv | yaml
+  file_name: "items.json"
