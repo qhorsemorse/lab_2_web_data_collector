@@ -13,3 +13,6 @@ vendor/bundle/
 # OS / editor
 .DS_Store
 *.swp
+
+# AI handover notes (not part of the student repo)
+HANDSOFF.md
